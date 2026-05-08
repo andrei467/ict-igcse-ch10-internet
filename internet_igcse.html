@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Internet — IGCSE ICT Grade 9</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-50:#E6F1FB; --blue-100:#B5D4F4; --blue-200:#85B7EB; --blue-400:#378ADD; --blue-600:#185FA5; --blue-800:#0C447C;
+    --teal-50:#E1F5EE; --teal-200:#5DCAA5; --teal-600:#0F6E56; --teal-800:#085041;
+    --amber-50:#FAEEDA; --amber-200:#EF9F27; --amber-600:#854F0B; --amber-800:#633806;
+    --coral-50:#FAECE7; --coral-200:#F0997B; --coral-600:#993C1D; --coral-800:#712B13;
+    --green-50:#EAF3DE; --green-200:#97C459; --green-600:#3B6D11; --green-800:#27500A;
+    --purple-50:#EEEDFE; --purple-200:#AFA9EC; --purple-600:#534AB7; --purple-800:#3C3489;
+    --pink-50:#FBE8F5; --pink-200:#E78ED1; --pink-600:#8B2270; --pink-800:#611653;
+    --gray-50:#F1EFE8; --gray-100:#D3D1C7; --gray-200:#B4B2A9; --gray-600:#5F5E5A;
+    --text:#1a1a1a; --text-sec:#555; --text-hint:#888;
+    --bg:#fff; --bg-sec:#f7f6f3; --border:rgba(0,0,0,0.12);
+    --r-sm:8px; --r-md:12px; --r-lg:16px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-sec); color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem 4rem; }
+  .shell { width: 100%; max-width: 720px; }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 2rem; }
+  .topic-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--teal-50); color: var(--teal-800); padding: 4px 14px; border-radius: 20px; border: .5px solid var(--teal-200); margin-bottom: .75rem; }
+  header h1 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: .35rem; }
+  header p { font-size: 15px; color: var(--text-sec); }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .prog-meta { display: flex; justify-content: space-between; margin-bottom: .5rem; }
+  .prog-meta span { font-size: 12px; color: var(--text-hint); font-weight: 500; }
+  .prog-track { height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--teal-600); border-radius: 3px; transition: width .4s ease; }
+  .slide-dots { display: flex; gap: 4px; margin-top: .75rem; flex-wrap: wrap; }
+  .sdot { flex: 1; min-width: 18px; height: 4px; border-radius: 2px; background: var(--gray-100); transition: background .3s; cursor: pointer; }
+  .sdot.done { background: var(--teal-200); }
+  .sdot.active { background: var(--teal-600); }
+
+  /* Card shell */
+  .card-shell { background: var(--bg); border-radius: var(--r-lg); border: .5px solid var(--border); padding: 2rem; min-height: 380px; margin-bottom: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+  .slide { display: none; animation: fi .3s ease; }
+  .slide.visible { display: block; }
+  @keyframes fi { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Typography */
+  .slabel { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-hint); margin-bottom: .5rem; }
+  .stitle { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: .75rem; line-height: 1.2; }
+  .ssub { font-size: 15px; color: var(--text-sec); margin-bottom: 1.4rem; line-height: 1.6; }
+
+  /* Info cards */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .ic { padding: 1rem; border-radius: var(--r-md); border: .5px solid; }
+  .ic.blue { background:var(--blue-50); border-color:var(--blue-200); }
+  .ic.teal { background:var(--teal-50); border-color:var(--teal-200); }
+  .ic.amber { background:var(--amber-50); border-color:var(--amber-200); }
+  .ic.coral { background:var(--coral-50); border-color:var(--coral-200); }
+  .ic.green { background:var(--green-50); border-color:var(--green-200); }
+  .ic.purple { background:var(--purple-50); border-color:var(--purple-200); }
+  .ic.pink { background:var(--pink-50); border-color:var(--pink-200); }
+  .ic.gray { background:var(--gray-50); border-color:var(--gray-200); }
+  .ic-icon { font-size: 22px; margin-bottom: 6px; }
+  .ic-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .ic.blue .ic-title { color:var(--blue-800); }
+  .ic.teal .ic-title { color:var(--teal-800); }
+  .ic.amber .ic-title { color:var(--amber-800); }
+  .ic.coral .ic-title { color:var(--coral-800); }
+  .ic.green .ic-title { color:var(--green-800); }
+  .ic.purple .ic-title { color:var(--purple-800); }
+  .ic.pink .ic-title { color:var(--pink-800); }
+  .ic.gray .ic-title { color:var(--gray-600); }
+  .ic-body { font-size: 13px; color: var(--text-sec); line-height: 1.55; }
+
+  /* Highlight box */
+  .hbox { border-radius: var(--r-md); padding: 1rem 1.25rem; margin: 1rem 0; }
+  .hbox.blue { background:var(--blue-50); border:.5px solid var(--blue-200); }
+  .hbox.blue p { font-size:14px; color:var(--blue-800); line-height:1.6; }
+  .hbox.teal { background:var(--teal-50); border:.5px solid var(--teal-200); }
+  .hbox.teal p { font-size:14px; color:var(--teal-800); line-height:1.6; }
+  .hbox.amber { background:var(--amber-50); border:.5px solid var(--amber-200); }
+  .hbox.amber p { font-size:14px; color:var(--amber-800); line-height:1.6; }
+
+  /* Rule list */
+  .rlist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: .5rem; }
+  .rlist li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--text); line-height: 1.5; }
+  .rlist li i { margin-top: 2px; flex-shrink: 0; }
+
+  /* Do / Don't */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dd { border-radius: var(--r-md); padding: 1rem; border: .5px solid; }
+  .dd.do { background:var(--green-50); border-color:var(--green-200); }
+  .dd.dont { background:var(--coral-50); border-color:var(--coral-200); }
+  .dd h3 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .dd.do h3 { color:var(--green-800); }
+  .dd.dont h3 { color:var(--coral-800); }
+  .dd ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .dd ul li { font-size: 13px; color: var(--text-sec); display: flex; gap: 6px; align-items: flex-start; line-height: 1.4; }
+
+  /* Comparison table */
+  .ctable { width: 100%; border-collapse: collapse; font-size: 13px; border-radius: var(--r-md); overflow: hidden; border: .5px solid var(--border); }
+  .ctable th { padding: .7rem 1rem; text-align: left; font-weight: 700; font-size: 12px; }
+  .ctable th.for { background: var(--green-50); color: var(--green-800); border-bottom: .5px solid var(--green-200); }
+  .ctable th.against { background: var(--coral-50); color: var(--coral-800); border-bottom: .5px solid var(--coral-200); }
+  .ctable td { padding: .65rem 1rem; vertical-align: top; line-height: 1.5; border-bottom: .5px solid var(--border); color: var(--text-sec); }
+  .ctable td.for { background: #fafff8; border-right: .5px solid var(--border); }
+  .ctable td.against { background: #fff9f8; }
+  .ctable tr:last-child td { border-bottom: none; }
+
+  /* Stage stepper */
+  .stepper { display: flex; gap: 0; margin: 1rem 0; }
+  .step { flex: 1; padding: .875rem .75rem; border: .5px solid var(--border); background: var(--bg); cursor: pointer; transition: all .2s; text-align: center; }
+  .step:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+  .step:last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .step:not(:first-child) { border-left: none; }
+  .step.active { background: var(--teal-50); border-color: var(--teal-200); }
+  .step-num { font-size: 18px; font-weight: 700; color: var(--text-hint); margin-bottom: 3px; }
+  .step.active .step-num { color: var(--teal-600); }
+  .step-label { font-size: 12px; font-weight: 600; color: var(--text-hint); }
+  .step.active .step-label { color: var(--teal-800); }
+  .step-detail { margin-top: 1rem; padding: 1rem; border-radius: var(--r-md); background: var(--teal-50); border: .5px solid var(--teal-200); }
+  .step-detail h3 { font-size: 15px; font-weight: 700; color: var(--teal-800); margin-bottom: 6px; }
+  .step-detail p { font-size: 14px; color: var(--teal-800); line-height: 1.6; }
+
+  /* Social platform pills */
+  .platform-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0; }
+  .platform-pill { display: flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 20px; border: .5px solid var(--border); background: var(--bg-sec); font-size: 13px; font-weight: 600; color: var(--text); }
+
+  /* URL anatomy */
+  .url-box { font-family: monospace; font-size: 16px; background: var(--gray-50); border: .5px solid var(--gray-200); border-radius: var(--r-md); padding: 1rem 1.25rem; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+  .url-part { padding: 3px 8px; border-radius: 5px; font-size: 14px; cursor: pointer; transition: all .15s; }
+  .url-part:hover { filter: brightness(.92); }
+  .url-part.protocol { background:#E6F1FB; color:#0C447C; }
+  .url-part.domain { background:#E1F5EE; color:#085041; }
+  .url-part.ext { background:#FAEEDA; color:#633806; }
+  .url-label { margin-top: .75rem; padding: .75rem 1rem; border-radius: var(--r-sm); font-size: 14px; line-height: 1.5; display: none; }
+  .url-label.show { display: block; }
+
+  /* Quiz */
+  .qbtn { text-align: left; padding: .75rem 1rem; border-radius: var(--r-sm); border: .5px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; cursor: pointer; transition: all .15s; width: 100%; margin-bottom: 8px; font-family: inherit; }
+  .qbtn:hover:not(:disabled) { background: var(--bg-sec); }
+  .qbtn.correct { background:var(--green-50); border-color:var(--green-200); color:var(--green-800); font-weight:700; }
+  .qbtn.wrong { background:var(--coral-50); border-color:var(--coral-200); color:var(--coral-800); }
+  .qbtn:disabled { pointer-events: none; }
+  .qfeedback { margin-top: .75rem; font-size: 14px; padding: .75rem 1rem; border-radius: var(--r-sm); display: none; }
+  .qfeedback.show { display: block; }
+  .qfeedback.ok { background:var(--green-50); color:var(--green-800); border:.5px solid var(--green-200); }
+  .qfeedback.no { background:var(--coral-50); color:var(--coral-800); border:.5px solid var(--coral-200); }
+  .quiz-nav { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .qnav-btn { min-width: 34px; padding: 5px 10px; border-radius: 6px; border: .5px solid var(--border); background: transparent; cursor: pointer; font-size: 13px; font-family: inherit; transition: all .15s; }
+  .qnav-btn.right { background:var(--green-50); border-color:var(--green-200); color:var(--green-800); }
+  .qnav-btn.wrong { background:var(--coral-50); border-color:var(--coral-200); color:var(--coral-800); }
+
+  /* Accordion */
+  .acc-item { border: .5px solid var(--border); border-radius: var(--r-md); margin-bottom: 8px; overflow: hidden; }
+  .acc-btn { width: 100%; text-align: left; padding: .875rem 1rem; background: var(--bg); border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-family: inherit; }
+  .acc-btn:hover { background: var(--bg-sec); }
+  .acc-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; }
+  .acc-icon { font-size: 16px; color: var(--text-hint); transition: transform .2s; flex-shrink: 0; }
+  .acc-body { display: none; padding: 0 1rem 1rem; }
+  .acc-body p { font-size: 13px; color: var(--text-sec); line-height: 1.6; background: var(--blue-50); border-radius: var(--r-sm); padding: .75rem; color: var(--blue-800); }
+
+  /* Score */
+  .score-box { text-align: center; padding: 2rem; border-radius: var(--r-md); background: var(--bg-sec); border: .5px solid var(--border); margin-top: 1.5rem; }
+  .score-num { font-size: 56px; font-weight: 700; color: var(--teal-600); }
+  .score-lbl { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+  .check-item { display: flex; align-items: center; gap: 10px; padding: .75rem 1rem; border-radius: var(--r-sm); border: .5px solid; }
+  .check-item.blue { background:var(--blue-50); border-color:var(--blue-200); }
+  .check-item.blue span { color:var(--blue-800); }
+  .check-item.teal { background:var(--teal-50); border-color:var(--teal-200); }
+  .check-item.teal span { color:var(--teal-800); }
+  .check-item.amber { background:var(--amber-50); border-color:var(--amber-200); }
+  .check-item.amber span { color:var(--amber-800); }
+  .check-item.coral { background:var(--coral-50); border-color:var(--coral-200); }
+  .check-item.coral span { color:var(--coral-800); }
+  .check-item.green { background:var(--green-50); border-color:var(--green-200); }
+  .check-item.green span { color:var(--green-800); }
+  .check-item.purple { background:var(--purple-50); border-color:var(--purple-200); }
+  .check-item.purple span { color:var(--purple-800); }
+  .check-item.gray { background:var(--gray-50); border-color:var(--gray-200); }
+  .check-item.gray span { color:var(--gray-600); }
+  .check-item span { font-size: 14px; font-weight: 600; }
+
+  /* Navigation */
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .nbtn { display: flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: var(--r-sm); border: .5px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; cursor: pointer; transition: all .15s; font-family: inherit; font-weight: 600; }
+  .nbtn:hover { background: var(--bg-sec); }
+  .nbtn:disabled { opacity: .3; cursor: default; }
+  .nctr { font-size: 13px; color: var(--text-hint); font-weight: 600; }
+
+  @media(max-width:520px) {
+    .grid2, .grid3, .do-dont { grid-template-columns: 1fr; }
+    .card-shell { padding: 1.25rem; }
+    header h1 { font-size: 22px; }
+    .stitle { font-size: 20px; }
+    .stepper { flex-direction: column; }
+    .step { border-radius: 0; border-left: .5px solid var(--border) !important; border-top: none; }
+    .step:first-child { border-radius: var(--r-sm) var(--r-sm) 0 0; border-top: .5px solid var(--border) !important; }
+    .step:last-child { border-radius: 0 0 var(--r-sm) var(--r-sm); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="topic-badge">IGCSE ICT · Grade 9</div>
+    <h1>🌐 The Internet</h1>
+    <p>Interactive Revision Presentation</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="prog-meta">
+      <span id="slide-name">What is the Internet?</span>
+      <span id="slide-frac">1 / 13</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:7.7%"></div></div>
+    <div class="slide-dots" id="slide-dots"></div>
+  </div>
+
+  <div class="card-shell">
+    <div id="slides-wrap"></div>
+  </div>
+
+  <div class="nav">
+    <button class="nbtn" id="prev-btn" onclick="navigate(-1)" disabled>
+      <i class="ti ti-arrow-left"></i> Previous
+    </button>
+    <span class="nctr" id="nav-ctr">1 / 13</span>
+    <button class="nbtn" id="next-btn" onclick="navigate(1)">
+      Next <i class="ti ti-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+const slides = [
+  // 1
+  {
+    name: "What is the Internet?",
+    html: `
+      <p class="slabel">Introduction</p>
+      <p class="stitle">What is the Internet?</p>
+      <p class="ssub">The internet is a global <strong>network of networks</strong> that allows people to share and distribute information, send emails, and communicate with others around the world.</p>
+      <div class="grid3">
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-share"></i></div>
+          <div class="ic-title">Share Information</div>
+          <div class="ic-body">Distribute data and content globally beyond a single organisation</div>
+        </div>
+        <div class="ic teal">
+          <div class="ic-icon"><i class="ti ti-mail"></i></div>
+          <div class="ic-title">Send & Receive Email</div>
+          <div class="ic-body">Exchange messages and files with anyone in the world</div>
+        </div>
+        <div class="ic purple">
+          <div class="ic-icon"><i class="ti ti-message-circle"></i></div>
+          <div class="ic-title">Communicate</div>
+          <div class="ic-body">Many features for real-time and async communication</div>
+        </div>
+      </div>
+      <div class="hbox teal" style="margin-top:1.25rem;">
+        <p><i class="ti ti-bulb" style="margin-right:6px"></i>The internet is not the same as the World Wide Web (WWW). The internet is the <strong>infrastructure</strong>; the WWW is a <strong>service</strong> that runs on it.</p>
+      </div>
+    `
+  },
+  // 2
+  {
+    name: "Blogs",
+    html: `
+      <p class="slabel">Blogs, Forums & Wikis</p>
+      <p class="stitle">What is a Blog?</p>
+      <p class="ssub">A <strong>blog</strong> (web log) is an online journal shared on the internet by a writer called a <strong>blogger</strong>.</p>
+      <div class="grid2" style="margin-bottom:1rem;">
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-edit"></i></div>
+          <div class="ic-title">Style</div>
+          <div class="ic-body">Written in an informal or conversational tone. Managed by individuals or small groups.</div>
+        </div>
+        <div class="ic teal">
+          <div class="ic-icon"><i class="ti ti-sort-descending"></i></div>
+          <div class="ic-title">Order</div>
+          <div class="ic-body">Posts are shown in <strong>reverse chronological order</strong> — newest first.</div>
+        </div>
+        <div class="ic amber">
+          <div class="ic-icon"><i class="ti ti-message"></i></div>
+          <div class="ic-title">Comments</div>
+          <div class="ic-body">Readers can leave comments but <strong>cannot edit</strong> the blog's content.</div>
+        </div>
+        <div class="ic purple">
+          <div class="ic-icon"><i class="ti ti-stars"></i></div>
+          <div class="ic-title">Topics</div>
+          <div class="ic-body">Movies, food, game releases, travel, lifestyle — almost anything!</div>
+        </div>
+      </div>
+      <div class="hbox blue">
+        <p><i class="ti ti-lock" style="margin-right:6px"></i><strong>Key point:</strong> Other internet users can only <strong>read</strong> blogs — they cannot change the content.</p>
+      </div>
+    `
+  },
+  // 3
+  {
+    name: "Forums",
+    html: `
+      <p class="slabel">Blogs, Forums & Wikis</p>
+      <p class="stitle">What is a Forum?</p>
+      <p class="ssub">A forum is an <strong>online discussion site</strong> where people hold conversations through posted messages, organised into <strong>threads</strong>.</p>
+      <div class="do-dont" style="margin-bottom:1rem;">
+        <div class="dd do">
+          <h3><i class="ti ti-check" style="margin-right:4px"></i> Moderated forum</h3>
+          <ul>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--green-600)"></i>Controlled by an administrator</li>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--green-600)"></i>Inappropriate content is blocked</li>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--green-600)"></i>Safer environment for users</li>
+          </ul>
+        </div>
+        <div class="dd dont">
+          <h3><i class="ti ti-x" style="margin-right:4px"></i> Unmoderated forum</h3>
+          <ul>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--coral-600)"></i>No one is in charge</li>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--coral-600)"></i>Relies on voluntary user action</li>
+            <li><i class="ti ti-point" style="font-size:10px;margin-top:4px;color:var(--coral-600)"></i>Risk of harmful content</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="rlist">
+        <li><i class="ti ti-users" style="color:var(--teal-600);font-size:16px"></i>Focused on <strong>peer-to-peer interaction</strong> — unlike blogs where one person leads</li>
+        <li><i class="ti ti-login" style="color:var(--teal-600);font-size:16px"></i>May require users to <strong>create an account</strong> before posting</li>
+        <li><i class="ti ti-category" style="color:var(--teal-600);font-size:16px"></i>Organised around <strong>specific topics</strong>, divided into categories called threads</li>
+      </ul>
+    `
+  },
+  // 4
+  {
+    name: "Wikis",
+    html: `
+      <p class="slabel">Blogs, Forums & Wikis</p>
+      <p class="stitle">What is a Wiki?</p>
+      <p class="ssub">A wiki is a website that <strong>allows users to add or edit content</strong>, designed to facilitate <strong>collaboration and knowledge sharing</strong>.</p>
+      <div class="grid3" style="margin-bottom:1rem;">
+        <div class="ic teal">
+          <div class="ic-icon"><i class="ti ti-edit"></i></div>
+          <div class="ic-title">Editable</div>
+          <div class="ic-body">Any registered user can add or edit content</div>
+        </div>
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-search"></i></div>
+          <div class="ic-title">Searchable</div>
+          <div class="ic-body">Holds information on many topics that can be searched</div>
+        </div>
+        <div class="ic green">
+          <div class="ic-icon"><i class="ti ti-history"></i></div>
+          <div class="ic-title">Tracked</div>
+          <div class="ic-body">Changes can be tracked and reverted if necessary</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ctable">
+          <tr>
+            <th class="for"><i class="ti ti-check" style="margin-right:5px"></i>Blog</th>
+            <th class="for"><i class="ti ti-message-dots" style="margin-right:5px"></i>Forum</th>
+            <th style="background:var(--blue-50);color:var(--blue-800);border-bottom:.5px solid var(--blue-200);padding:.7rem 1rem;font-size:12px;font-weight:700;"><i class="ti ti-book" style="margin-right:5px"></i>Wiki</th>
+          </tr>
+          <tr>
+            <td class="for">One author leads</td>
+            <td class="for">Discussion threads</td>
+            <td style="background:#f8faff;border-right:.5px solid var(--border);padding:.65rem 1rem;font-size:13px;color:var(--text-sec);line-height:1.5;">Collaborative editing</td>
+          </tr>
+          <tr>
+            <td class="for">Reverse chronological</td>
+            <td class="for">Organised by topic</td>
+            <td style="background:#f8faff;border-right:.5px solid var(--border);padding:.65rem 1rem;font-size:13px;color:var(--text-sec);line-height:1.5;border-bottom:none;">Not chronological</td>
+          </tr>
+        </table>
+      </div>
+    `
+  },
+  // 5
+  {
+    name: "Social Networks",
+    html: `
+      <p class="slabel">Social Networks</p>
+      <p class="stitle">What is a Social Network?</p>
+      <p class="ssub">A social network is a platform where users <strong>connect with others and share content</strong> — text, images, videos, and links — on a large scale.</p>
+      <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Popular platforms:</p>
+      <div class="platform-grid">
+        <div class="platform-pill"><i class="ti ti-brand-facebook" style="color:#1877F2"></i>Facebook</div>
+        <div class="platform-pill"><i class="ti ti-brand-tiktok" style="color:#000"></i>TikTok</div>
+        <div class="platform-pill"><i class="ti ti-brand-x" style="color:#000"></i>X (Twitter)</div>
+        <div class="platform-pill"><i class="ti ti-brand-instagram" style="color:#C13584"></i>Instagram</div>
+        <div class="platform-pill"><i class="ti ti-brand-linkedin" style="color:#0A66C2"></i>LinkedIn</div>
+      </div>
+      <div class="grid2" style="margin-top:1rem;">
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-user-circle"></i></div>
+          <div class="ic-title">Profile required</div>
+          <div class="ic-body">Users create a profile to participate and share content</div>
+        </div>
+        <div class="ic teal">
+          <div class="ic-icon"><i class="ti ti-lock"></i></div>
+          <div class="ic-title">Privacy settings</div>
+          <div class="ic-body">Users control who can see their content and profile</div>
+        </div>
+      </div>
+    `
+  },
+  // 6
+  {
+    name: "ISPs & Web Browsers",
+    html: `
+      <p class="slabel">ISP, URLs & Web Browsers</p>
+      <p class="stitle">ISPs & Web Browsers</p>
+      <div class="grid2" style="margin-bottom:1rem;">
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-building"></i></div>
+          <div class="ic-title">ISP — Internet Service Provider</div>
+          <div class="ic-body">A company that provides internet access to users and businesses by leasing equipment and telecommunication lines.</div>
+        </div>
+        <div class="ic teal">
+          <div class="ic-icon"><i class="ti ti-browser"></i></div>
+          <div class="ic-title">Web Browser</div>
+          <div class="ic-body">Software used to locate, retrieve, and display content on the WWW — including web pages, images, and videos.</div>
+        </div>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Most web browsers include:</p>
+      <ul class="rlist">
+        <li><i class="ti ti-home" style="color:var(--blue-600);font-size:16px"></i>A <strong>home page</strong> as the starting point</li>
+        <li><i class="ti ti-bookmark" style="color:var(--blue-600);font-size:16px"></i>Ability to <strong>bookmark favourites</strong></li>
+        <li><i class="ti ti-clock" style="color:var(--blue-600);font-size:16px"></i>A <strong>history</strong> of visited websites</li>
+        <li><i class="ti ti-link" style="color:var(--blue-600);font-size:16px"></i><strong>Hyperlinks</strong> — clickable words/images to navigate between pages</li>
+      </ul>
+    `
+  },
+  // 7
+  {
+    name: "URLs",
+    html: `
+      <p class="slabel">ISP, URLs & Web Browsers</p>
+      <p class="stitle">Uniform Resource Locators (URLs)</p>
+      <p class="ssub">A URL is the <strong>web address</strong> typed into a browser to find a website. Tap each part to learn what it does.</p>
+      <div class="url-box">
+        <span class="url-part protocol" onclick="showUrlPart('protocol')">https://</span>
+        <span class="url-part ext" onclick="showUrlPart('www')">www.</span>
+        <span class="url-part domain" onclick="showUrlPart('domain')">wikipedia</span>
+        <span class="url-part ext" onclick="showUrlPart('ext')">.com</span>
+      </div>
+      <div id="url-label" class="url-label"></div>
+      <div class="hbox blue" style="margin-top:1rem;">
+        <p><i class="ti ti-info-circle" style="margin-right:6px"></i>Websites are actually stored as <strong>IP addresses</strong> (e.g. 192.168.1.1), but URLs provide a <strong>human-friendly</strong> alphanumeric format instead.</p>
+      </div>
+    `
+  },
+  // 8
+  {
+    name: "Search Engines",
+    html: `
+      <p class="slabel">Search Engines</p>
+      <p class="stitle">How do search engines work?</p>
+      <p class="ssub">Search engines locate and display web pages based on your search terms. They work in <strong>three stages</strong> — tap each one.</p>
+      <div class="stepper" id="stepper">
+        <div class="step active" onclick="showStep(0)">
+          <div class="step-num">1</div>
+          <div class="step-label">Crawling</div>
+        </div>
+        <div class="step" onclick="showStep(1)">
+          <div class="step-num">2</div>
+          <div class="step-label">Indexing</div>
+        </div>
+        <div class="step" onclick="showStep(2)">
+          <div class="step-num">3</div>
+          <div class="step-label">Ranking</div>
+        </div>
+      </div>
+      <div class="step-detail" id="step-detail">
+        <h3>Crawling</h3>
+        <p>Web crawlers (bots) automatically scour the internet daily to discover and retrieve new and updated web pages.</p>
+      </div>
+    `
+  },
+  // 9
+  {
+    name: "Evaluating Information",
+    html: `
+      <p class="slabel">Search Engines</p>
+      <p class="stitle">Finding Reliable Information</p>
+      <p class="ssub">Not all information on the internet is accurate. You must evaluate sources carefully.</p>
+      <div class="grid2" style="margin-bottom:1rem;">
+        <div class="ic green">
+          <div class="ic-icon"><i class="ti ti-circle-check"></i></div>
+          <div class="ic-title">Reliable sources</div>
+          <div class="ic-body">Educational institutions, governments, well-established industry websites (EEAT: Experience, Expertise, Authority, Trust)</div>
+        </div>
+        <div class="ic coral">
+          <div class="ic-icon"><i class="ti ti-circle-x"></i></div>
+          <div class="ic-title">Unreliable sources</div>
+          <div class="ic-body">Anonymous authors, no publication date, biased viewpoints, unverified claims</div>
+        </div>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Questions to ask about any source:</p>
+      <ul class="rlist">
+        <li><i class="ti ti-user-check" style="color:var(--teal-600);font-size:16px"></i>Is the author <strong>credible and reputable</strong>?</li>
+        <li><i class="ti ti-check-list" style="color:var(--teal-600);font-size:16px"></i>Can you <strong>verify it</strong> against other sources?</li>
+        <li><i class="ti ti-scale" style="color:var(--teal-600);font-size:16px"></i>Is the information <strong>biased</strong> or one-sided?</li>
+        <li><i class="ti ti-calendar" style="color:var(--teal-600);font-size:16px"></i>Is it <strong>up to date</strong>? Outdated info can be misleading.</li>
+      </ul>
+    `
+  },
+  // 10
+  {
+    name: "Risks of the Internet",
+    html: `
+      <p class="slabel">Risks</p>
+      <p class="stitle">Policing the Internet</p>
+      <p class="ssub">Should the internet be policed and controlled? There are strong arguments on both sides.</p>
+      <div style="overflow-x:auto;">
+        <table class="ctable">
+          <tr>
+            <th class="for"><i class="ti ti-shield-check" style="margin-right:5px"></i>Arguments FOR policing</th>
+            <th class="against"><i class="ti ti-shield-x" style="margin-right:5px"></i>Arguments AGAINST policing</th>
+          </tr>
+          <tr>
+            <td class="for">Contains a large amount of <strong>inappropriate and criminal</strong> material</td>
+            <td class="against">Data restriction by parents, education, and ISPs could <strong>limit access</strong> to valid information</td>
+          </tr>
+          <tr>
+            <td class="for">Can expose users to <strong>harmful or illegal content</strong></td>
+            <td class="against">Could be seen as going against <strong>freedom of speech</strong></td>
+          </tr>
+          <tr>
+            <td class="for">More control would <strong>protect younger users</strong> and vulnerable groups</td>
+            <td class="against">It is not up to one person to define what others find <strong>offensive</strong></td>
+          </tr>
+        </table>
+      </div>
+      <div class="hbox amber" style="margin-top:1rem;">
+        <p><i class="ti ti-alert-triangle" style="margin-right:6px"></i>For exam "Discuss" questions — always present <strong>both sides</strong> with a reason for each point.</p>
+      </div>
+    `
+  },
+  // 11
+  {
+    name: "Search tips",
+    html: `
+      <p class="slabel">Search Engines</p>
+      <p class="stitle">Searching Effectively</p>
+      <p class="ssub">With millions of results available, knowing how to refine your search is essential.</p>
+      <div class="grid3" style="margin-bottom:1rem;">
+        <div class="ic blue">
+          <div class="ic-icon"><i class="ti ti-quote"></i></div>
+          <div class="ic-title">"Quotation marks"</div>
+          <div class="ic-body">Search for an <strong>exact phrase</strong><br><em>"climate change effects"</em></div>
+        </div>
+        <div class="ic green">
+          <div class="ic-icon"><i class="ti ti-plus"></i></div>
+          <div class="ic-title">Plus sign +</div>
+          <div class="ic-body">Make a term <strong>mandatory</strong> in results<br><em>jaguar +car</em></div>
+        </div>
+        <div class="ic coral">
+          <div class="ic-icon"><i class="ti ti-minus"></i></div>
+          <div class="ic-title">Minus sign –</div>
+          <div class="ic-body"><strong>Exclude</strong> a term from results<br><em>jaguar -animal</em></div>
+        </div>
+      </div>
+      <div class="hbox teal">
+        <p><i class="ti ti-bulb" style="margin-right:6px"></i>Use <strong>specific and relevant search terms</strong>. Too broad a search returns too many irrelevant results.</p>
+      </div>
+    `
+  },
+  // 12 — Quiz
+  {
+    name: "Quiz",
+    html: `
+      <p class="slabel">Test yourself</p>
+      <p class="stitle">Quick Quiz</p>
+      <div id="quiz-container"></div>
+    `
+  },
+  // 13 — Summary
+  {
+    name: "Summary",
+    html: `
+      <p class="slabel">All done!</p>
+      <p class="stitle">Topic checklist</p>
+      <p class="ssub">Make sure you are confident on every area before your IGCSE exam.</p>
+      <div class="checklist">
+        ${[
+          ["What the internet is — a network of networks","blue"],
+          ["Blogs — web logs, reverse chronological, read-only for others","teal"],
+          ["Forums — discussion threads, moderated vs unmoderated","amber"],
+          ["Wikis — collaborative, editable, tracked changes","green"],
+          ["Social networks — profiles, privacy settings, interaction","purple"],
+          ["ISPs — provide internet access via leased lines","blue"],
+          ["Web browsers — features: home, bookmarks, history, hyperlinks","teal"],
+          ["URLs — human-friendly web addresses instead of IP addresses","amber"],
+          ["Search engines — crawling, indexing, ranking","green"],
+          ["Evaluating information — credibility, bias, currency","coral"],
+          ["Policing the internet — arguments for and against","gray"],
+          ["Search techniques — quotes, +, – symbols","blue"],
+        ].map(([t,c])=>`<div class="check-item ${c}"><i class="ti ti-circle-check" style="font-size:18px;flex-shrink:0"></i><span>${t}</span></div>`).join('')}
+      </div>
+      <div id="final-score" style="margin-top:1.5rem;"></div>
+    `
+  }
+];
+
+const quizData = [
+  { q:"What is the correct order of how a search engine works?", opts:["Ranking → Crawling → Indexing","Crawling → Indexing → Ranking","Indexing → Ranking → Crawling","Crawling → Ranking → Indexing"], correct:1, explain:"Search engines first Crawl (find pages), then Index (categorise them), then Rank (order by relevance)." },
+  { q:"Which type of online platform allows users to edit and add content collaboratively?", opts:["Blog","Forum","Wiki","Social network"], correct:2, explain:"A Wiki allows any registered user to add or edit content, making it collaborative by design." },
+  { q:"What does ISP stand for?", opts:["Internal System Protocol","Internet Software Provider","Internet Service Provider","Integrated Security Platform"], correct:2, explain:"ISP = Internet Service Provider — a company that provides internet access to users and businesses." },
+  { q:"Which of the following is the MOST reliable source of online information?", opts:["An anonymous blog post","A government or educational website","A social media post","An unmoderated forum"], correct:1, explain:"Government and educational websites are generally considered the most credible and reliable sources." },
+  { q:"A forum post is shown in reverse chronological order — true or false?", opts:["True — newest posts appear first","False — blogs use reverse chronological order; forums use threads","True — all websites use this order","False — only wikis use this order"], correct:1, explain:"Blogs use reverse chronological order (newest first). Forums organise content by threads/topics, not date." },
+  { q:"What search technique would you use to EXCLUDE the word 'animal' from results?", opts:["jaguar +animal","jaguar ~animal","jaguar -animal",'"jaguar animal"'], correct:2, explain:'The minus sign (–) excludes a word: "jaguar -animal" returns results about jaguar cars, not the animal.' },
+  { q:"What is a hyperlink?", opts:["A type of virus","A word/image that links to another web page","A web browser bookmark","A URL extension"], correct:1, explain:"A hyperlink is a clickable word, phrase, or image that takes you to another web page or resource." },
+];
+
+let quizAnswers = {};
+let quizScore = 0;
+let cur = 0;
+
+const stepData = [
+  { title:"Crawling", body:"Web crawlers (bots) automatically scour the internet daily to discover and retrieve new and updated web pages." },
+  { title:"Indexing", body:"Websites are categorised based on the content of their pages, keywords, and metadata — making them searchable." },
+  { title:"Ranking", body:"Pages are ranked and listed in results based on relevance factors including keyword frequency, quality, and EEAT signals." },
+];
+
+const urlParts = {
+  protocol: { label:"<strong>https://</strong> — the protocol. HTTPS means the connection is encrypted and secure.", style:"background:var(--blue-50);border:.5px solid var(--blue-200);color:var(--blue-800);" },
+  www: { label:"<strong>www.</strong> — A subdomain is an extra part added before a domain name to organize different sections of a website", style:"background:var(--amber-50);border:.5px solid var(--amber-200);color:var(--amber-800);" },
+  domain: { label:"<strong>wikipedia</strong> — the domain name. A human-readable identifier for the website.", style:"background:var(--teal-50);border:.5px solid var(--teal-200);color:var(--teal-800);" },
+  ext: { label:"<strong>.com</strong> — the top-level domain (TLD). Indicates the type or country of the site (.com, .co.uk, .gov, .edu).", style:"background:var(--amber-50);border:.5px solid var(--amber-200);color:var(--amber-800);" },
+};
+
+function renderProgress() {
+  const pct = ((cur + 1) / slides.length * 100).toFixed(1);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('slide-name').textContent = slides[cur].name;
+  document.getElementById('slide-frac').textContent = (cur+1) + ' / ' + slides.length;
+  document.getElementById('nav-ctr').textContent = (cur+1) + ' / ' + slides.length;
+  document.getElementById('slide-dots').innerHTML = slides.map((s,i) =>
+    `<div class="sdot ${i<cur?'done':i===cur?'active':''}" title="${s.name}" onclick="goTo(${i})"></div>`
+  ).join('');
+}
+
+function renderSlide() {
+  document.getElementById('slides-wrap').innerHTML = `<div class="slide visible">${slides[cur].html}</div>`;
+  if (cur === 11) renderQuiz();
+  if (cur === 12) renderFinalScore();
+  document.getElementById('prev-btn').disabled = cur === 0;
+  document.getElementById('next-btn').disabled = cur === slides.length - 1;
+  renderProgress();
+}
+
+function renderQuiz() {
+  const c = document.getElementById('quiz-container');
+  if (!c) return;
+  let html = '<div class="quiz-nav">';
+  quizData.forEach((_, i) => {
+    let cls = quizAnswers[i] !== undefined ? (quizAnswers[i] === quizData[i].correct ? 'right' : 'wrong') : '';
+    html += `<button class="qnav-btn ${cls}" onclick="showQ(${i})">${i+1}</button>`;
+  });
+  html += '</div><div id="q-display"></div>';
+  c.innerHTML = html;
+  showQ(0);
+}
+
+function showQ(i) {
+  const d = quizData[i];
+  const answered = quizAnswers[i] !== undefined;
+  let html = `<p style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:1rem;">${i+1}. ${d.q}</p>`;
+  d.opts.forEach((opt, j) => {
+    let cls = 'qbtn';
+    if (answered) {
+      if (j === d.correct) cls += ' correct';
+      else if (j === quizAnswers[i]) cls += ' wrong';
+      cls += ' disabled';
+    }
+    html += `<button class="${cls}" onclick="${answered ? '' : `answerQ(${i},${j})`}">${opt}</button>`;
+  });
+  if (answered) {
+    const ok = quizAnswers[i] === d.correct;
+    html += `<div class="qfeedback show ${ok?'ok':'no'}">${ok?'✓ Correct! ':'✗ Not quite. '}${d.explain}</div>`;
+  }
+  document.getElementById('q-display').innerHTML = html;
+}
+
+function answerQ(qi, ai) {
+  if (quizAnswers[qi] !== undefined) return;
+  quizAnswers[qi] = ai;
+  if (ai === quizData[qi].correct) quizScore++;
+  renderQuiz();
+  showQ(qi);
+}
+
+function renderFinalScore() {
+  const c = document.getElementById('final-score');
+  if (!c) return;
+  c.innerHTML = `<div class="score-box">
+    <div class="score-num">${quizScore}/${quizData.length}</div>
+    <div class="score-lbl">Quiz score — great effort! Review any you missed.</div>
+  </div>`;
+}
+
+function showStep(i) {
+  document.querySelectorAll('.step').forEach((s, idx) => s.classList.toggle('active', idx === i));
+  const d = stepData[i];
+  document.getElementById('step-detail').innerHTML = `<h3>${d.title}</h3><p>${d.body}</p>`;
+}
+
+function showUrlPart(part) {
+  const el = document.getElementById('url-label');
+  const data = urlParts[part];
+  el.className = 'url-label show';
+  el.style.cssText = data.style + 'font-size:14px;line-height:1.6;padding:.75rem 1rem;border-radius:var(--r-sm);border:.5px solid;';
+  el.innerHTML = `<i class="ti ti-info-circle" style="margin-right:6px"></i>${data.label}`;
+}
+
+function navigate(dir) {
+  cur = Math.max(0, Math.min(slides.length - 1, cur + dir));
+  renderSlide();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goTo(i) {
+  cur = i;
+  renderSlide();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderSlide();
+</script>
+</body>
+</html>
